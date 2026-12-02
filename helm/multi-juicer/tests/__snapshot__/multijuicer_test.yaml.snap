@@ -75,7 +75,7 @@ custom balancer theme renders into the config map:
                 "memory": "256Mi"
               }
             },
-            "tag": "v20.4.0",
+            "tag": "v20.5.0",
             "tolerations": [],
             "volumeMounts": [],
             "volumes": []
@@ -186,7 +186,7 @@ default values render correctly:
                 "memory": "256Mi"
               }
             },
-            "tag": "v20.4.0",
+            "tag": "v20.5.0",
             "tolerations": [],
             "volumeMounts": [],
             "volumes": []
@@ -242,7 +242,7 @@ default values render correctly:
       template:
         metadata:
           annotations:
-            checksum/config: 43c692a4dbefa2f896070fb8c4b180384ec890b10a4293593ad88a6632cd7460
+            checksum/config: 1ddd1870bfccd80ead31e81ace2ef53b2834381f3815efca132df19201d0099b
             checksum/secret: f7800567d41653aae188937f74d4b98772b4117213f6642f5e718440c9e4d636
           labels:
             app.kubernetes.io/instance: multi-juicer-RELEASE-NAME
@@ -585,7 +585,7 @@ full values render out correctly:
                 "memory": "256Mi"
               }
             },
-            "tag": "v20.4.0",
+            "tag": "v20.5.0",
             "tolerations": [],
             "volumeMounts": [],
             "volumes": []
@@ -641,7 +641,7 @@ full values render out correctly:
       template:
         metadata:
           annotations:
-            checksum/config: f013714620089c1c9fb2aa6fd70ec3943d1efff87ced8697794f9ad8a0129f66
+            checksum/config: 3f20ca4311551dc93f0889dba418259f2d4318cb8b289a8d744fb0cab32f9775
             checksum/secret: f7800567d41653aae188937f74d4b98772b4117213f6642f5e718440c9e4d636
           labels:
             app.kubernetes.io/instance: multi-juicer-RELEASE-NAME
@@ -2687,7 +2687,7 @@ production notes work correctly:
                 "memory": "256Mi"
               }
             },
-            "tag": "v20.4.0",
+            "tag": "v20.5.0",
             "tolerations": [],
             "volumeMounts": [],
             "volumes": []
@@ -2743,7 +2743,7 @@ production notes work correctly:
       template:
         metadata:
           annotations:
-            checksum/config: f013714620089c1c9fb2aa6fd70ec3943d1efff87ced8697794f9ad8a0129f66
+            checksum/config: 3f20ca4311551dc93f0889dba418259f2d4318cb8b289a8d744fb0cab32f9775
             checksum/secret: f7800567d41653aae188937f74d4b98772b4117213f6642f5e718440c9e4d636
           labels:
             app.kubernetes.io/instance: multi-juicer-RELEASE-NAME
