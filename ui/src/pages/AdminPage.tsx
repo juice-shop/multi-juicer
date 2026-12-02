@@ -15,7 +15,11 @@ const buttonClasses =
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-const messages = defineMessages({
+const messages = defineMessages<{
+  admin_delete_team_confirmation: { team: string };
+  admin_restart_team_confirmation: { team: string };
+  admin_reset_passcode_confirmation: { team: string };
+}>({
   admin_delete_team_confirmation: {
     id: "admin_delete_team_confirmation",
     defaultMessage: 'Are you sure you want to delete team "{team}"?',
