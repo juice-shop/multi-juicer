@@ -1,3 +1,5 @@
+{{- $config := deepCopy .Values.config -}}
+{{- $_ := unset $config.juiceShop "networkPolicy" -}}
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -8,5 +10,5 @@ data:
   config.json: |
 
     {{
-      (merge .Values.config (dict "cookie" (dict "name" .Values.cookie.name "secure" .Values.cookie.secure))) | toPrettyJson | nindent 6
+      (merge $config (dict "cookie" (dict "name" .Values.cookie.name "secure" .Values.cookie.secure))) | toPrettyJson | nindent 6
     }}

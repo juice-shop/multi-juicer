@@ -1,0 +1,46 @@
+{{- if .Values.config.juiceShop.networkPolicy.enabled }}
+{{- $networkPolicy := .Values.config.juiceShop.networkPolicy }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "multi-juicer.fullname" . }}-juice-shop-isolation
+  labels:
+    {{- include "multi-juicer.labels" . | nindent 4 }}
+spec:
+  # Selects the dynamically created Juice Shop instance pods (the same labels the
+  # progress watchdog and the activity feed use to find them).
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: juice-shop
+      app.kubernetes.io/part-of: multi-juicer
+  policyTypes:
+    - Egress
+  egress:
+    # The balancer's private listener. Juice Shop reports solved challenges to
+    # SOLUTIONS_WEBHOOK and, when the LLM chatbot is enabled, calls llmApiUrl; both
+    # point at multijuicer-private, whose container port is named "private" (8082).
+    - to:
+        - podSelector:
+            matchLabels:
+              {{- include "multi-juicer.selectorLabels" . | nindent 14 }}
+      ports:
+        - protocol: TCP
+          port: 8082
+    # DNS. Restricting it to the DNS namespace keeps the rule independent of the CNI's
+    # handling of ipBlock (Cilium, for example, treats 0.0.0.0/0 as world only, which
+    # would drop in-cluster DNS) and of the DNS pod labels, which differ between
+    # distributions. It also stops a compromised instance from talking to arbitrary
+    # hosts on port 53.
+    - to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: {{ $networkPolicy.dnsNamespace | quote }}
+      ports:
+        - protocol: UDP
+          port: 53
+        - protocol: TCP
+          port: 53
+    {{- with $networkPolicy.additionalEgress }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+{{- end }}

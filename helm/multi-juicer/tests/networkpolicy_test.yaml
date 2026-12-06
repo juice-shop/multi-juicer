@@ -1,0 +1,108 @@
+suite: Juice Shop instance isolation NetworkPolicy
+templates:
+  - templates/juice-shop/networkPolicy.yaml
+tests:
+  - it: renders nothing when the isolation is disabled (default)
+    asserts:
+      - hasDocuments:
+          count: 0
+  - it: renders the isolation NetworkPolicy when enabled
+    set:
+      config:
+        juiceShop:
+          networkPolicy:
+            enabled: true
+    asserts:
+      - hasDocuments:
+          count: 1
+      - isKind:
+          of: NetworkPolicy
+      - isAPIVersion:
+          of: networking.k8s.io/v1
+      # The name is derived from the release, so two releases can share a namespace.
+      - equal:
+          path: metadata.name
+          value: RELEASE-NAME-multi-juicer-juice-shop-isolation
+      - equal:
+          path: spec.podSelector.matchLabels["app.kubernetes.io/name"]
+          value: juice-shop
+      - equal:
+          path: spec.podSelector.matchLabels["app.kubernetes.io/part-of"]
+          value: multi-juicer
+      - equal:
+          path: spec.policyTypes
+          value:
+            - Egress
+  - it: allows the balancer private listener so solved challenges and the LLM chatbot work
+    set:
+      config:
+        juiceShop:
+          networkPolicy:
+            enabled: true
+    asserts:
+      - equal:
+          path: spec.egress[0].to[0].podSelector.matchLabels["app.kubernetes.io/name"]
+          value: multi-juicer
+      - equal:
+          path: spec.egress[0].to[0].podSelector.matchLabels["app.kubernetes.io/instance"]
+          value: multi-juicer-RELEASE-NAME
+      - equal:
+          path: spec.egress[0].to[0].podSelector.matchLabels["app.kubernetes.io/part-of"]
+          value: multi-juicer
+      - equal:
+          path: spec.egress[0].ports
+          value:
+            - protocol: TCP
+              port: 8082
+  - it: allows DNS only to the DNS namespace
+    set:
+      config:
+        juiceShop:
+          networkPolicy:
+            enabled: true
+    asserts:
+      - equal:
+          path: spec.egress[1].to[0].namespaceSelector.matchLabels["kubernetes.io/metadata.name"]
+          value: kube-system
+      - equal:
+          path: spec.egress[1].ports
+          value:
+            - protocol: UDP
+              port: 53
+            - protocol: TCP
+              port: 53
+      - notExists:
+          path: spec.egress[1].to[0].ipBlock
+  - it: uses a custom DNS namespace when set
+    set:
+      config:
+        juiceShop:
+          networkPolicy:
+            enabled: true
+            dnsNamespace: openshift-dns
+    asserts:
+      - equal:
+          path: spec.egress[1].to[0].namespaceSelector.matchLabels["kubernetes.io/metadata.name"]
+          value: openshift-dns
+  - it: appends additional egress rules for challenges that need outbound access
+    set:
+      config:
+        juiceShop:
+          networkPolicy:
+            enabled: true
+            additionalEgress:
+              - to:
+                  - ipBlock:
+                      cidr: 203.0.113.0/24
+                ports:
+                  - protocol: TCP
+                    port: 443
+    asserts:
+      - equal:
+          path: spec.egress[2].to[0].ipBlock.cidr
+          value: 203.0.113.0/24
+      - equal:
+          path: spec.egress[2].ports
+          value:
+            - protocol: TCP
+              port: 443
