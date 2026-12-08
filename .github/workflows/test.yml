@@ -6,8 +6,14 @@ jobs:
   go:
     name: Go
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      code-quality: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # check out the PR head commit (not the merge commit) so coverage line numbers match the diff
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: "go.mod"
@@ -38,13 +44,28 @@ jobs:
       - name: "go-critic"
         run: go tool gocritic check ./...
       - name: "Test"
-        run: go test -cover ./...
+        run: go test -coverprofile=cover.out ./...
+      - name: "Convert coverage report to Cobertura"
+        run: go tool gocover-cobertura < cover.out > coverage.xml
+      - name: "Upload coverage report"
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/upload-code-coverage@2b21a77928be8d5168c2b9581a67f2adbebacc52 # v1.4.4
+        with:
+          file: coverage.xml
+          language: Go
+          label: code-coverage/go
 
   ui:
     name: UI
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      code-quality: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # check out the PR head commit (not the merge commit) so coverage line numbers match the diff
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "lts/*"
@@ -53,7 +74,14 @@ jobs:
       - name: "Lint"
         run: npm run lint
       - name: "Test"
-        run: npm run test -- --run
+        run: npm run test -- --run --coverage
+      - name: "Upload coverage report"
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/upload-code-coverage@2b21a77928be8d5168c2b9581a67f2adbebacc52 # v1.4.4
+        with:
+          file: ui/coverage/cobertura-coverage.xml
+          language: TypeScript
+          label: code-coverage/vitest
 
   semgrep:
     name: Semgrep

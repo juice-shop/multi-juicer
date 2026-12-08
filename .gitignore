@@ -13,3 +13,5 @@ ui/build/
 
 .multi-juicer-hetzner/
 .env
+cover.out
+coverage.xml

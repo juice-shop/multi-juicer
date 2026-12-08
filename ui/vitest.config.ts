@@ -9,6 +9,15 @@ export default defineConfig({
   test: {
     globals: true,
     environment: "jsdom",
+    coverage: {
+      provider: "v8",
+      include: ["src/**/*.{ts,tsx}"],
+      reporter: [
+        "text",
+        ["cobertura", { projectRoot: path.resolve(import.meta.dirname, "..") }],
+      ],
+      reportsDirectory: "./coverage",
+    },
   },
   plugins: [react()],
   resolve: {

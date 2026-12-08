@@ -16,6 +16,7 @@ require (
 )
 
 tool (
+	github.com/boumenot/gocover-cobertura
 	github.com/go-critic/go-critic/cmd/gocritic
 	honnef.co/go/tools/cmd/staticcheck
 )
@@ -23,6 +24,7 @@ tool (
 require (
 	github.com/BurntSushi/toml v1.4.1-0.20240526193622-a339e1f7089c // indirect
 	github.com/beorn7/perks v1.0.1 // indirect
+	github.com/boumenot/gocover-cobertura v1.5.0 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
 	github.com/cristalhq/acmd v0.12.0 // indirect
 	github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc // indirect
