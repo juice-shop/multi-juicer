@@ -1,12 +1,18 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.0/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["ui/src/**", "ui/*.ts", "ui/*.html", "!ui/build/**", "!**/*.css"]
+    "includes": [
+      "ui/src/**",
+      "ui/*.ts",
+      "ui/*.html",
+      "!ui/build/**",
+      "!**/*.css"
+    ]
   },
   "formatter": {
     "enabled": true,
@@ -24,9 +30,9 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "a11y": {
-        "recommended": false
+        "preset": "none"
       },
       "correctness": {
         "useHookAtTopLevel": "error",
