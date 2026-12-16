@@ -9,7 +9,7 @@
   "dependencies": {
     "@tailwindcss/postcss": "^4.3.5",
     "dompurify": "^3.5.1",
-    "motion": "^14.14.0",
+    "motion": "^15.0.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hot-toast": "^2.6.1",
