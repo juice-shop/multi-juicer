@@ -93,7 +93,6 @@ func TestJoinHandler(t *testing.T) {
 		actionCounter++
 		assert.Equal(t, "create", actions[actionCounter].GetVerb())
 		assert.Equal(t, schema.GroupVersionResource{Group: "", Version: "v1", Resource: "services"}, actions[actionCounter].GetResource())
-		actionCounter++
 
 		assert.Regexp(t, regexp.MustCompile(`team=foobar\..*; Path=/; HttpOnly; SameSite=Strict`), rr.Header().Get("Set-Cookie"))
 		assert.JSONEq(t, `{"message":"Created Instance","passcode":"12345678"}`, rr.Body.String())
