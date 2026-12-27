@@ -40,6 +40,7 @@ Generally MultiJuicer runs on pretty much any kubernetes cluster, but to make it
 - [AWS](./guides/aws/aws.md)
 - [OpenShift](./guides/openshift/openshift.md)
 - [Plain Kubernetes](./guides/k8s/k8s.md)
+- [iximiuz Labs](./guides/iximiuz-labs/iximiuz-labs.md)
 - [Azure](./guides/azure/azure.md)
 
 ### Customizing the Setup
